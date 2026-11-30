@@ -1,0 +1,182 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2025  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)
+
+-- Executing script file `formal/prove.ys' --
+
+1. Executing Verilog-2005 frontend: rtl/shifter.v
+Parsing Verilog input from `rtl/shifter.v' to AST representation.
+Generating RTLIL representation for module `\shifter'.
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: rtl/alu.v
+Parsing Verilog input from `rtl/alu.v' to AST representation.
+Generating RTLIL representation for module `\alu'.
+Successfully finished Verilog frontend.
+
+3. Executing Verilog-2005 frontend: formal/alu_spec.v
+Parsing Verilog input from `formal/alu_spec.v' to AST representation.
+Generating RTLIL representation for module `\alu_spec'.
+Successfully finished Verilog frontend.
+
+4. Executing Verilog-2005 frontend: formal/shifter_spec.v
+Parsing Verilog input from `formal/shifter_spec.v' to AST representation.
+Generating RTLIL representation for module `\shifter_spec'.
+Successfully finished Verilog frontend.
+
+5. Executing PROC pass (convert processes to netlists).
+
+5.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+5.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 1 switch rules as full_case in process $proc$formal/alu_spec.v:16$55 in module alu_spec.
+Marked 1 switch rules as full_case in process $proc$rtl/alu.v:24$34 in module alu.
+Removed a total of 0 dead cases.
+
+5.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 6 assignments to connections.
+
+5.4. Executing PROC_INIT pass (extract init attributes).
+
+5.5. Executing PROC_ARST pass (detect async resets in processes).
+
+5.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~2 debug messages>
+
+5.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\alu_spec.$proc$formal/alu_spec.v:16$55'.
+     1/3: $1\ovf[0:0]
+     2/3: $1\carry[0:0]
+     3/3: $1\y[15:0]
+Creating decoders for process `\alu.$proc$rtl/alu.v:24$34'.
+     1/3: $1\ovf[0:0]
+     2/3: $1\carry[0:0]
+     3/3: $1\y[15:0]
+
+5.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\alu_spec.\y' from process `\alu_spec.$proc$formal/alu_spec.v:16$55'.
+No latch inferred for signal `\alu_spec.\carry' from process `\alu_spec.$proc$formal/alu_spec.v:16$55'.
+No latch inferred for signal `\alu_spec.\ovf' from process `\alu_spec.$proc$formal/alu_spec.v:16$55'.
+No latch inferred for signal `\alu.\y' from process `\alu.$proc$rtl/alu.v:24$34'.
+No latch inferred for signal `\alu.\carry' from process `\alu.$proc$rtl/alu.v:24$34'.
+No latch inferred for signal `\alu.\ovf' from process `\alu.$proc$rtl/alu.v:24$34'.
+
+5.9. Executing PROC_DFF pass (convert process syncs to FFs).
+
+5.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+5.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 1 empty switch in `\alu_spec.$proc$formal/alu_spec.v:16$55'.
+Removing empty process `alu_spec.$proc$formal/alu_spec.v:16$55'.
+Found and cleaned up 1 empty switch in `\alu.$proc$rtl/alu.v:24$34'.
+Removing empty process `alu.$proc$rtl/alu.v:24$34'.
+Cleaned up 2 empty switches.
+
+5.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module shifter_spec.
+<suppressed ~1 debug messages>
+Optimizing module alu_spec.
+<suppressed ~4 debug messages>
+Optimizing module alu.
+<suppressed ~4 debug messages>
+Optimizing module shifter.
+
+6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \shifter_spec..
+Finding unused cells or wires in module \alu_spec..
+Finding unused cells or wires in module \alu..
+Finding unused cells or wires in module \shifter..
+Removed 1 unused cells and 53 unused wires.
+<suppressed ~5 debug messages>
+
+7. Executing MITER pass (creating miter circuit).
+Creating miter cell "miter_alu" with gold cell "alu" and gate cell "alu_spec".
+
+7.1. Executing FLATTEN pass (flatten design).
+<suppressed ~3 debug messages>
+
+7.2. Executing OPT_EXPR pass (perform const folding).
+Optimizing module miter_alu.
+Removed 0 unused cells and 2 unused wires.
+
+8. Executing MITER pass (creating miter circuit).
+Creating miter cell "miter_shifter" with gold cell "shifter" and gate cell "shifter_spec".
+
+8.1. Executing FLATTEN pass (flatten design).
+<suppressed ~2 debug messages>
+
+8.2. Executing OPT_EXPR pass (perform const folding).
+Optimizing module miter_shifter.
+
+9. Executing FLATTEN pass (flatten design).
+<suppressed ~1 debug messages>
+
+10. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \alu..
+Finding unused cells or wires in module \alu_spec..
+Finding unused cells or wires in module \miter_alu..
+Finding unused cells or wires in module \miter_shifter..
+Finding unused cells or wires in module \shifter..
+Finding unused cells or wires in module \shifter_spec..
+Removed 0 unused cells and 2 unused wires.
+<suppressed ~1 debug messages>
+
+11. Executing SAT pass (solving SAT problems in the circuit).
+
+Setting up SAT problem:
+Final constraint equation: { } = { }
+Imported 110 cells to SAT database.
+Import proof-constraint: \trigger = 1'0
+Final proof equation: \trigger = 1'0
+Import show expression: \in_a
+Import show expression: \in_b
+Import show expression: \in_op
+
+Solving problem with 4265 variables and 11806 clauses..
+SAT proof finished - no model found: SUCCESS!
+
+                  /$$$$$$      /$$$$$$$$     /$$$$$$$    
+                 /$$__  $$    | $$_____/    | $$__  $$   
+                | $$  \ $$    | $$          | $$  \ $$   
+                | $$  | $$    | $$$$$       | $$  | $$   
+                | $$  | $$    | $$__/       | $$  | $$   
+                | $$/$$ $$    | $$          | $$  | $$   
+                |  $$$$$$/ /$$| $$$$$$$$ /$$| $$$$$$$//$$
+                 \____ $$$|__/|________/|__/|_______/|__/
+                       \__/                              
+
+12. Executing SAT pass (solving SAT problems in the circuit).
+
+Setting up SAT problem:
+Final constraint equation: { } = { }
+Imported 32 cells to SAT database.
+Import proof-constraint: \trigger = 1'0
+Final proof equation: \trigger = 1'0
+Import show expression: \in_arith
+Import show expression: \in_right
+Import show expression: \in_shamt
+Import show expression: \in_x
+
+Solving problem with 1648 variables and 4530 clauses..
+SAT proof finished - no model found: SUCCESS!
+
+                  /$$$$$$      /$$$$$$$$     /$$$$$$$    
+                 /$$__  $$    | $$_____/    | $$__  $$   
+                | $$  \ $$    | $$          | $$  \ $$   
+                | $$  | $$    | $$$$$       | $$  | $$   
+                | $$  | $$    | $$__/       | $$  | $$   
+                | $$/$$ $$    | $$          | $$  | $$   
+                |  $$$$$$/ /$$| $$$$$$$$ /$$| $$$$$$$//$$
+                 \____ $$$|__/|________/|__/|_______/|__/
+                       \__/                              
+
+End of script. Logfile hash: d8616ff405, CPU: user 0.06s system 0.00s, MEM: 19.26 MB peak
+Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)
+Time spent: 75% 2x sat (0 sec), 7% 6x read_verilog (0 sec), ...

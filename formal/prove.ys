@@ -1,0 +1,14 @@
+# G07: prove rtl/alu.v and rtl/shifter.v equal the handbook reference models for ALL inputs
+# (alu: 2^36 input combinations, shifter: 2^22). Run from the repo root:
+#     yosys -s formal/prove.ys
+# A "SUCCESS" line for each miter means no input exists where any output differs.
+read_verilog -I include rtl/shifter.v rtl/alu.v
+read_verilog formal/alu_spec.v formal/shifter_spec.v
+proc
+opt_clean
+miter -equiv -flatten -make_outputs alu alu_spec miter_alu
+miter -equiv -flatten -make_outputs shifter shifter_spec miter_shifter
+flatten
+opt_clean
+sat -verify -prove trigger 0 -show-inputs miter_alu
+sat -verify -prove trigger 0 -show-inputs miter_shifter

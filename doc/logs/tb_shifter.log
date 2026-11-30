@@ -1,0 +1,9 @@
+VCD info: dumpfile tb_shifter.vcd opened for output.
+T07-4: Random shifter tests
+T07-4 Random: PASS
+T07-4: Special bit pattern tests
+T07-4 Patterns: PASS
+T07-5: SRA and SRL shift-by-15 cases
+T07-5: PASS
+PASS
+tb/tb_shifter.v:138: $finish called at 197574000 (1ps)

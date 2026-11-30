@@ -1,0 +1,13 @@
+VCD info: dumpfile tb_alu.vcd opened for output.
+T07-TD: task-sheet timing diagram vectors v1-v6
+T07-TD: PASS
+T07-1: ALU operations, corner cases and random vectors
+T07-1: PASS
+T07-2: ADD/SUB carry, borrow, overflow and zero
+T07-2: PASS
+T07-3: Signed and unsigned comparisons
+T07-3: PASS
+T07-6: Invalid operation codes and X checking
+T07-6: PASS
+PASS
+tb/tb_alu.v:238: $finish called at 1000401000 (1ps)
